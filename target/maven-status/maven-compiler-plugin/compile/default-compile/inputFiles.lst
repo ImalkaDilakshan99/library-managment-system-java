@@ -7,6 +7,7 @@ D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagment
 D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\model\Book.java
 D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\model\BookCopy.java
 D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\model\Category.java
+D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\model\CopyStatus.java
 D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\model\Fine.java
 D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\model\Loan.java
 D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\model\Member.java

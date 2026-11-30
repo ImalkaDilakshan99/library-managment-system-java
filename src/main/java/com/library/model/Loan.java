@@ -1,84 +1,71 @@
+
 package com.library.model;
 
 import java.time.LocalDate;
 
-/**
- * Represents a borrowing transaction of a book copy by a member.
- */
 public class Loan {
 
-    private int id;
-    private BookCopy bookCopy;
+    private String loanId;
     private Member member;
-    private LocalDate loanDate;
+    private BookCopy bookCopy;
+    private LocalDate borrowDate;
     private LocalDate dueDate;
     private LocalDate returnDate;
+    private LoanStatus status;
 
-    public Loan() {
-    }
+    public Loan(
+            String loanId,
+            Member member,
+            BookCopy bookCopy,
+            LocalDate borrowDate,
+            LocalDate dueDate) {
 
-    public Loan(int id, BookCopy bookCopy, Member member, LocalDate loanDate, LocalDate dueDate) {
-        this.id = id;
-        this.bookCopy = bookCopy;
+        this.loanId = loanId;
         this.member = member;
-        this.loanDate = loanDate;
-        this.dueDate = dueDate;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public BookCopy getBookCopy() {
-        return bookCopy;
-    }
-
-    public void setBookCopy(BookCopy bookCopy) {
         this.bookCopy = bookCopy;
+        this.borrowDate = borrowDate;
+        this.dueDate = dueDate;
+        this.returnDate = null;
+        this.status = LoanStatus.ACTIVE;
+    }
+
+    public String getLoanId() {
+        return loanId;
     }
 
     public Member getMember() {
         return member;
     }
 
-    public void setMember(Member member) {
-        this.member = member;
+    public BookCopy getBookCopy() {
+        return bookCopy;
     }
 
-    public LocalDate getLoanDate() {
-        return loanDate;
-    }
-
-    public void setLoanDate(LocalDate loanDate) {
-        this.loanDate = loanDate;
+    public LocalDate getBorrowDate() {
+        return borrowDate;
     }
 
     public LocalDate getDueDate() {
         return dueDate;
     }
 
-    public void setDueDate(LocalDate dueDate) {
-        this.dueDate = dueDate;
-    }
-
     public LocalDate getReturnDate() {
         return returnDate;
+    }
+
+    public LoanStatus getStatus() {
+        return status;
+    }
+
+    public void setDueDate(LocalDate dueDate) {
+        this.dueDate = dueDate;
     }
 
     public void setReturnDate(LocalDate returnDate) {
         this.returnDate = returnDate;
     }
 
-    public boolean isReturned() {
-        return returnDate != null;
-    }
-
-    public boolean isOverdue(LocalDate asOfDate) {
-        LocalDate effectiveDate = returnDate != null ? returnDate : asOfDate;
-        return dueDate != null && effectiveDate.isAfter(dueDate);
+    public void setStatus(LoanStatus status) {
+        this.status = status;
     }
 }

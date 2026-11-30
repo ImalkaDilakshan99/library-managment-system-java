@@ -1,10 +1,9 @@
-com\library\repository\mysql\MySQLLoanRepository.class
 com\library\App.class
 com\library\model\Fine.class
 com\library\model\Member.class
+com\library\model\CopyStatus.class
 com\library\repository\FineRepository.class
 com\library\presentation\LibrarianMenu.class
-com\library\repository\mysql\MySQLBookRepository.class
 com\library\model\BookCopy.class
 com\library\model\Book.class
 com\library\model\Reservation.class
@@ -13,7 +12,6 @@ com\library\policy\FinePolicy.class
 com\library\model\Loan.class
 com\library\exception\BookNotAvailableException.class
 com\library\repository\LoanRepository.class
-com\library\repository\mysql\MySQLFineRepository.class
 com\library\presentation\MainMenu.class
 com\library\presentation\MemberMenu.class
 com\library\repository\BookRepository.class
@@ -21,13 +19,8 @@ com\library\exception\LoanLimitExceededException.class
 com\library\policy\LoanPolicy$1.class
 com\library\model\Category.class
 com\library\notification\ConsoleNotificationSender.class
-com\library\service\FineService.class
 com\library\database\DatabaseConnection.class
 com\library\model\Author.class
-com\library\repository\mysql\MySQLMemberRepository.class
 com\library\Main.class
-com\library\service\ReservationService.class
 com\library\notification\NotificationSender.class
-com\library\service\LoanService.class
-com\library\service\CatalogService.class
 com\library\policy\LoanPolicy.class

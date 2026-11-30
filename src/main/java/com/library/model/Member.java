@@ -1,65 +1,70 @@
+
 package com.library.model;
 
-/**
- * Represents a registered library member.
- */
+import java.time.LocalDate;
+
 public class Member {
 
-    private int id;
+    private String memberId;
     private String name;
     private String email;
     private String phone;
-    private boolean active;
+    private String address;
+    private LocalDate registeredDate;
 
-    public Member() {
-        this.active = true;
-    }
+    public Member(
+            String memberId,
+            String name,
+            String email,
+            String phone,
+            String address,
+            LocalDate registeredDate) {
 
-    public Member(int id, String name, String email, String phone, boolean active) {
-        this.id = id;
+        this.memberId = memberId;
         this.name = name;
         this.email = email;
         this.phone = phone;
-        this.active = active;
+        this.address = address;
+        this.registeredDate = registeredDate;
     }
 
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
+    public String getMemberId() {
+        return memberId;
     }
 
     public String getName() {
         return name;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
     public String getEmail() {
         return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
     }
 
     public String getPhone() {
         return phone;
     }
 
+    public String getAddress() {
+        return address;
+    }
+
+    public LocalDate getRegisteredDate() {
+        return registeredDate;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
     public void setPhone(String phone) {
         this.phone = phone;
     }
 
-    public boolean isActive() {
-        return active;
-    }
-
-    public void setActive(boolean active) {
-        this.active = active;
+    public void setAddress(String address) {
+        this.address = address;
     }
 }

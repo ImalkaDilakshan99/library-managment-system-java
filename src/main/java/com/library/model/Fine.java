@@ -1,67 +1,65 @@
+
 package com.library.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/**
- * Represents a monetary fine assessed on an overdue loan.
- */
 public class Fine {
 
-    private int id;
+    private String fineId;
     private Loan loan;
     private BigDecimal amount;
-    private boolean paid;
-    private LocalDate issuedDate;
+    private LocalDate assessedDate;
+    private LocalDate paidDate;
+    private FineStatus status;
 
-    public Fine() {
-    }
+    public Fine(
+            String fineId,
+            Loan loan,
+            BigDecimal amount,
+            LocalDate assessedDate) {
 
-    public Fine(int id, Loan loan, BigDecimal amount, boolean paid, LocalDate issuedDate) {
-        this.id = id;
+        this.fineId = fineId;
         this.loan = loan;
         this.amount = amount;
-        this.paid = paid;
-        this.issuedDate = issuedDate;
+        this.assessedDate = assessedDate;
+        this.paidDate = null;
+        this.status = FineStatus.UNPAID;
     }
 
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
+    public String getFineId() {
+        return fineId;
     }
 
     public Loan getLoan() {
         return loan;
     }
 
-    public void setLoan(Loan loan) {
-        this.loan = loan;
-    }
-
     public BigDecimal getAmount() {
         return amount;
+    }
+
+    public LocalDate getAssessedDate() {
+        return assessedDate;
+    }
+
+    public LocalDate getPaidDate() {
+        return paidDate;
+    }
+
+    public FineStatus getStatus() {
+        return status;
     }
 
     public void setAmount(BigDecimal amount) {
         this.amount = amount;
     }
 
-    public boolean isPaid() {
-        return paid;
+    public void setPaidDate(LocalDate paidDate) {
+        this.paidDate = paidDate;
     }
 
-    public void setPaid(boolean paid) {
-        this.paid = paid;
-    }
-
-    public LocalDate getIssuedDate() {
-        return issuedDate;
-    }
-
-    public void setIssuedDate(LocalDate issuedDate) {
-        this.issuedDate = issuedDate;
+    public void setStatus(FineStatus status) {
+        this.status = status;
     }
 }
