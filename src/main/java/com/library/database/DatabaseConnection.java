@@ -1,33 +1,45 @@
+
 package com.library.database;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Properties;
 
-/**
- * Manages JDBC connections to the MySQL database.
- */
 public class DatabaseConnection {
 
-    private static final String DEFAULT_URL = "jdbc:mysql://localhost:3306/library_db";
-    private static final String DEFAULT_USER = "root";
-    private static final String DEFAULT_PASSWORD = "";
+    private static final Properties properties = new Properties();
 
-    private final String url;
-    private final String user;
-    private final String password;
+    static {
+        try (InputStream input = DatabaseConnection.class
+                .getClassLoader()
+                .getResourceAsStream("db.properties")) {
 
-    public DatabaseConnection() {
-        this(DEFAULT_URL, DEFAULT_USER, DEFAULT_PASSWORD);
+            if (input == null) {
+                throw new IllegalStateException(
+                        "Database configuration file not found."
+                );
+            }
+
+            properties.load(input);
+
+        } catch (IOException e) {
+            throw new ExceptionInInitializerError(e);
+        }
     }
 
-    public DatabaseConnection(String url, String user, String password) {
-        this.url = url;
-        this.user = user;
-        this.password = password;
-    }
+    public static Connection getConnection() throws SQLException {
 
-    public Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(url, user, password);
+        String url = properties.getProperty("db.url");
+        String username = properties.getProperty("db.username");
+        String password = properties.getProperty("db.password");
+
+        return DriverManager.getConnection(
+                url,
+                username,
+                password
+        );
     }
 }
