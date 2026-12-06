@@ -1,15 +1,10 @@
 
 package com.library.presentation;
 
-import java.util.Scanner;
+import com.library.presentation.util.ConsoleInput;
+import com.library.presentation.util.ConsoleUI;
 
 public class MemberMenu {
-
-    private final Scanner scanner;
-
-    public MemberMenu(Scanner scanner) {
-        this.scanner = scanner;
-    }
 
     public void display() {
 
@@ -17,52 +12,66 @@ public class MemberMenu {
 
         while (running) {
 
-            System.out.println("\n====================================");
-            System.out.println("             MEMBER MENU");
-            System.out.println("====================================");
-            System.out.println("1. Search Books");
-            System.out.println("2. View Available Books");
-            System.out.println("3. Borrow a Book");
-            System.out.println("4. Return a Book");
-            System.out.println("5. Renew a Borrowed Book");
-            System.out.println("6. View Borrowing History");
-            System.out.println("0. Back to Main Menu");
-            System.out.print("Enter your choice: ");
+            ConsoleUI.displayTitle("MEMBER MENU");
 
-            String choice = scanner.nextLine();
+            ConsoleUI.displayMenuOption("1.", "Search Books");
+            ConsoleUI.displayMenuOption("2.", "View Available Books");
+            ConsoleUI.displayMenuOption("3.", "Borrow Book");
+            ConsoleUI.displayMenuOption("4.", "Return Book");
+            ConsoleUI.displayMenuOption("5.", "Renew Loan");
+            ConsoleUI.displayMenuOption("6.", "Reserve Book");
+            ConsoleUI.displayMenuOption("7.", "View Borrowing History");
+            ConsoleUI.displayMenuOption("8.", "View Fines");
+            ConsoleUI.displayMenuOption("0.", "Back to Main Menu");
+
+            ConsoleUI.displaySeparator();
+
+            int choice = ConsoleInput.getInt("Select an option: ");
 
             switch (choice) {
 
-                case "1":
-                    System.out.println("Search Books selected.");
+                case 1:
+                    ConsoleUI.showInfo("Search Books - Coming soon.");
                     break;
 
-                case "2":
-                    System.out.println("View Available Books selected.");
+                case 2:
+                    ConsoleUI.showInfo("Available Books - Coming soon.");
                     break;
 
-                case "3":
-                    System.out.println("Borrow a Book selected.");
+                case 3:
+                    ConsoleUI.showInfo("Borrow Book - Coming soon.");
                     break;
 
-                case "4":
-                    System.out.println("Return a Book selected.");
+                case 4:
+                    ConsoleUI.showInfo("Return Book - Coming soon.");
                     break;
 
-                case "5":
-                    System.out.println("Renew a Borrowed Book selected.");
+                case 5:
+                    ConsoleUI.showInfo("Renew Loan - Coming soon.");
                     break;
 
-                case "6":
-                    System.out.println("View Borrowing History selected.");
+                case 6:
+                    ConsoleUI.showInfo("Reserve Book - Coming soon.");
                     break;
 
-                case "0":
+                case 7:
+                    ConsoleUI.showInfo("Borrowing History - Coming soon.");
+                    break;
+
+                case 8:
+                    ConsoleUI.showInfo("View Fines - Coming soon.");
+                    break;
+
+                case 0:
                     running = false;
                     break;
 
                 default:
-                    System.out.println("Invalid choice. Please try again.");
+                    ConsoleUI.showError("Invalid option!");
+            }
+
+            if (running) {
+                ConsoleInput.pause();
             }
         }
     }

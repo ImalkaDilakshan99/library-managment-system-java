@@ -10,12 +10,15 @@ com\library\repository\BookCopyRepository.class
 com\library\repository\mysql\BookCopyRepositoryImpl.class
 com\library\repository\ReservationRepository.class
 com\library\model\FineStatus.class
+com\library\presentation\librarian\BookManagementMenu.class
 com\library\service\BookCopyService.class
+com\library\presentation\util\ConsoleUI.class
 com\library\repository\mysql\MemberRepositoryImpl.class
 com\library\notification\ConsoleNotificationSender.class
 com\library\model\LoanStatus.class
 com\library\repository\mysql\JdbcRepositorySupport.class
 com\library\service\AuthorService.class
+com\library\presentation\util\ConsoleInput.class
 com\library\App.class
 com\library\service\MemberService.class
 com\library\model\Member.class
@@ -40,6 +43,7 @@ com\library\database\DatabaseConnection.class
 com\library\model\Author.class
 com\library\Main.class
 com\library\notification\NotificationSender.class
+com\library\presentation\librarian\BookManagementMenu$SqlOperation.class
 com\library\service\LoanService.class
 com\library\repository\mysql\AuthorRepositoryImpl.class
 com\library\repository\mysql\ReservationRepositoryImpl.class

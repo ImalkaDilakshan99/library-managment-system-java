@@ -1,14 +1,19 @@
 
 package com.library.presentation;
 
-import java.util.Scanner;
+import com.library.presentation.util.ConsoleInput;
+import com.library.presentation.util.ConsoleUI;
+import com.library.presentation.librarian.BookManagementMenu;
 
 public class LibrarianMenu {
 
-    private final Scanner scanner;
+    private final BookManagementMenu bookManagementMenu;
 
-    public LibrarianMenu(Scanner scanner) {
-        this.scanner = scanner;
+    public LibrarianMenu(BookManagementMenu bookManagementMenu) {
+        if (bookManagementMenu == null) {
+            throw new IllegalArgumentException("BookManagementMenu cannot be null.");
+        }
+        this.bookManagementMenu = bookManagementMenu;
     }
 
     public void display() {
@@ -17,57 +22,61 @@ public class LibrarianMenu {
 
         while (running) {
 
-            System.out.println("\n====================================");
-            System.out.println("            LIBRARIAN MENU");
-            System.out.println("====================================");
-            System.out.println("1. Add Book");
-            System.out.println("2. Update Book");
-            System.out.println("3. Remove Book");
-            System.out.println("4. Search Books");
-            System.out.println("5. View All Books");
-            System.out.println("6. Manage Borrowing");
-            System.out.println("7. View Overdue Books");
-            System.out.println("0. Back to Main Menu");
-            System.out.print("Enter your choice: ");
+            ConsoleUI.displayTitle("LIBRARIAN MENU");
 
-            String choice = scanner.nextLine();
+            ConsoleUI.displayMenuOption("1.", "Book Management");
+            ConsoleUI.displayMenuOption("2.", "Author Management");
+            ConsoleUI.displayMenuOption("3.", "Category Management");
+            ConsoleUI.displayMenuOption("4.", "Member Management");
+            ConsoleUI.displayMenuOption("5.", "Loan Management");
+            ConsoleUI.displayMenuOption("6.", "Fine Management");
+            ConsoleUI.displayMenuOption("7.", "Reservation Management");
+            ConsoleUI.displayMenuOption("0.", "Back to Main Menu");
+
+            ConsoleUI.displaySeparator();
+
+            int choice = ConsoleInput.getInt("Select an option: ");
 
             switch (choice) {
 
-                case "1":
-                    System.out.println("Add Book selected.");
+                case 1:
+                    bookManagementMenu.display();
                     break;
 
-                case "2":
-                    System.out.println("Update Book selected.");
+                case 2:
+                    ConsoleUI.showInfo("Author Management - Coming soon.");
                     break;
 
-                case "3":
-                    System.out.println("Remove Book selected.");
+                case 3:
+                    ConsoleUI.showInfo("Category Management - Coming soon.");
                     break;
 
-                case "4":
-                    System.out.println("Search Books selected.");
+                case 4:
+                    ConsoleUI.showInfo("Member Management - Coming soon.");
                     break;
 
-                case "5":
-                    System.out.println("View All Books selected.");
+                case 5:
+                    ConsoleUI.showInfo("Loan Management - Coming soon.");
                     break;
 
-                case "6":
-                    System.out.println("Manage Borrowing selected.");
+                case 6:
+                    ConsoleUI.showInfo("Fine Management - Coming soon.");
                     break;
 
-                case "7":
-                    System.out.println("View Overdue Books selected.");
+                case 7:
+                    ConsoleUI.showInfo("Reservation Management - Coming soon.");
                     break;
 
-                case "0":
+                case 0:
                     running = false;
                     break;
 
                 default:
-                    System.out.println("Invalid choice. Please try again.");
+                    ConsoleUI.showError("Invalid option!");
+            }
+
+            if (running) {
+                ConsoleInput.pause();
             }
         }
     }

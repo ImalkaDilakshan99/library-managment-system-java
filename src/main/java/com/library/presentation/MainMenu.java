@@ -1,21 +1,20 @@
 
 package com.library.presentation;
 
-import java.util.Scanner;
+import com.library.presentation.util.ConsoleInput;
+import com.library.presentation.util.ConsoleUI;
 
 public class MainMenu {
-
-    private final Scanner scanner;
 
     private final MemberMenu memberMenu;
     private final LibrarianMenu librarianMenu;
 
-    public MainMenu(Scanner scanner) {
+    public MainMenu(
+            MemberMenu memberMenu,
+            LibrarianMenu librarianMenu) {
 
-        this.scanner = scanner;
-
-        this.memberMenu = new MemberMenu(scanner);
-        this.librarianMenu = new LibrarianMenu(scanner);
+        this.memberMenu = memberMenu;
+        this.librarianMenu = librarianMenu;
     }
 
     public void display() {
@@ -24,33 +23,39 @@ public class MainMenu {
 
         while (running) {
 
-            System.out.println("\n====================================");
-            System.out.println("       LIBRARY MANAGEMENT SYSTEM");
-            System.out.println("====================================");
-            System.out.println("1. Member");
-            System.out.println("2. Librarian");
-            System.out.println("0. Exit");
-            System.out.print("Select your role: ");
+            ConsoleUI.displayHeader();
 
-            String choice = scanner.nextLine();
+            System.out.println("\nMAIN MENU");
+
+            ConsoleUI.displayMenuOption("1.", "Member");
+            ConsoleUI.displayMenuOption("2.", "Librarian");
+            ConsoleUI.displayMenuOption("0.", "Exit");
+
+            ConsoleUI.displaySeparator();
+
+            int choice = ConsoleInput.getInt("Select your role: ");
 
             switch (choice) {
 
-                case "1":
+                case 1:
                     memberMenu.display();
                     break;
 
-                case "2":
+                case 2:
                     librarianMenu.display();
                     break;
 
-                case "0":
-                    System.out.println("Exiting application...");
+                case 0:
+                    ConsoleUI.showInfo(
+                            "Thank you for using Library Management System."
+                    );
                     running = false;
                     break;
 
                 default:
-                    System.out.println("Invalid choice. Please try again.");
+                    ConsoleUI.showError(
+                            "Invalid selection! Please try again."
+                    );
             }
         }
     }
