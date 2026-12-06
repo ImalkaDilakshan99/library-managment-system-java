@@ -9,6 +9,7 @@ public class Fine {
     private String fineId;
     private Loan loan;
     private BigDecimal amount;
+    private BigDecimal paidAmount;
     private LocalDate assessedDate;
     private LocalDate paidDate;
     private FineStatus status;
@@ -17,14 +18,45 @@ public class Fine {
             String fineId,
             Loan loan,
             BigDecimal amount,
+            BigDecimal paidAmount,
+            FineStatus status) {
+
+        this(fineId, loan, amount, paidAmount, LocalDate.now(), null, status);
+    }
+
+    public Fine(
+            String fineId,
+            Loan loan,
+            BigDecimal amount,
             LocalDate assessedDate) {
+
+        this(
+                fineId,
+                loan,
+                amount,
+                BigDecimal.ZERO,
+                assessedDate,
+                null,
+                FineStatus.UNPAID
+        );
+    }
+
+    public Fine(
+            String fineId,
+            Loan loan,
+            BigDecimal amount,
+            BigDecimal paidAmount,
+            LocalDate assessedDate,
+            LocalDate paidDate,
+            FineStatus status) {
 
         this.fineId = fineId;
         this.loan = loan;
         this.amount = amount;
+        this.paidAmount = paidAmount;
         this.assessedDate = assessedDate;
-        this.paidDate = null;
-        this.status = FineStatus.UNPAID;
+        this.paidDate = paidDate;
+        this.status = status;
     }
 
     public String getFineId() {
@@ -37,6 +69,10 @@ public class Fine {
 
     public BigDecimal getAmount() {
         return amount;
+    }
+
+    public BigDecimal getPaidAmount() {
+        return paidAmount;
     }
 
     public LocalDate getAssessedDate() {
@@ -53,6 +89,10 @@ public class Fine {
 
     public void setAmount(BigDecimal amount) {
         this.amount = amount;
+    }
+
+    public void setPaidAmount(BigDecimal paidAmount) {
+        this.paidAmount = paidAmount;
     }
 
     public void setPaidDate(LocalDate paidDate) {
