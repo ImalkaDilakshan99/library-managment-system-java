@@ -17,9 +17,20 @@ D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagment
 D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\model\ReservationStatus.java
 D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\notification\ConsoleNotificationSender.java
 D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\notification\NotificationSender.java
+D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\presentation\librarian\AuthorManagementMenu.java
+D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\presentation\librarian\BookCopyManagementMenu.java
 D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\presentation\librarian\BookManagementMenu.java
+D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\presentation\librarian\CategoryManagementMenu.java
+D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\presentation\librarian\FineManagementMenu.java
+D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\presentation\librarian\LoanManagementMenu.java
+D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\presentation\librarian\MemberManagementMenu.java
+D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\presentation\librarian\ReservationManagementMenu.java
 D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\presentation\LibrarianMenu.java
 D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\presentation\MainMenu.java
+D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\presentation\member\MemberBookMenu.java
+D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\presentation\member\MemberLoanMenu.java
+D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\presentation\member\MemberProfileMenu.java
+D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\presentation\member\MemberReservationMenu.java
 D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\presentation\MemberMenu.java
 D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\presentation\util\ConsoleInput.java
 D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\presentation\util\ConsoleUI.java
@@ -47,3 +58,4 @@ D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagment
 D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\service\FineService.java
 D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\service\LoanService.java
 D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\service\MemberService.java
+D:\BICT\BICT 4.1\Object Oriented Design Patterns and Principles\LibraryManagmentSystem\library-management-system\src\main\java\com\library\service\ReservationService.java

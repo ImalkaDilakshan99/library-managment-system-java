@@ -52,7 +52,24 @@ public class MemberRepositoryImpl extends JdbcRepositorySupport implements Membe
 
     @Override
     public Optional<Member> findMemberById(String id) {
-        return query("SELECT * FROM members WHERE member_id=?", id).stream().findFirst();
+        try (Connection c = getConnection();
+                PreparedStatement p = c.prepareStatement("SELECT * FROM members WHERE member_id=?")) {
+            p.setString(1, id);
+            try (ResultSet r = p.executeQuery()) {
+                if (r.next()) {
+                    return Optional.of(new Member(
+                            r.getString("member_id"),
+                            r.getString("name"),
+                            r.getString("email"),
+                            r.getString("phone"),
+                            r.getString("address"),
+                            r.getDate("registered_date").toLocalDate()));
+                }
+                return Optional.empty();
+            }
+        } catch (SQLException e) {
+            throw databaseError("finding member by ID", e);
+        }
     }
 
     @Override

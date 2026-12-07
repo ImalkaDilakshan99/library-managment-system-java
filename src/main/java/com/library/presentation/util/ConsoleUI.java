@@ -1,6 +1,10 @@
 
 package com.library.presentation.util;
 
+import com.library.exception.BookNotAvailableException;
+import com.library.exception.LoanLimitExceededException;
+import java.sql.SQLException;
+
 public class ConsoleUI {
 
     private static final String LINE =
@@ -8,6 +12,11 @@ public class ConsoleUI {
 
     private ConsoleUI() {
         // Utility class
+    }
+
+    @FunctionalInterface
+    public interface SqlOperation {
+        void run() throws SQLException;
     }
 
     // Display application header
@@ -52,5 +61,36 @@ public class ConsoleUI {
     // Display welcome message
     public static void displayWelcome(String name) {
         System.out.println("\nWelcome, " + name + "!");
+    }
+
+    /**
+     * Executes a console operation and translates service/database exceptions into
+     * user-friendly messages without exposing stack traces or credentials.
+     */
+    public static void runSafely(SqlOperation operation) {
+        try {
+            operation.run();
+        } catch (IllegalArgumentException
+                | BookNotAvailableException
+                | LoanLimitExceededException e) {
+            showError(e.getMessage());
+        } catch (SQLException e) {
+            showSqlError(e);
+        } catch (IllegalStateException e) {
+            if (e.getCause() instanceof SQLException sqlException) {
+                showSqlError(sqlException);
+            } else {
+                showError("An unexpected application error occurred. Please try again.");
+            }
+        }
+    }
+
+    private static void showSqlError(SQLException e) {
+        String state = e.getSQLState();
+        if (state != null && state.startsWith("23")) {
+            showError("Operation violates a database constraint (duplicate value or referenced record).");
+        } else {
+            showError("A database error occurred. Please check the database connection and try again.");
+        }
     }
 }

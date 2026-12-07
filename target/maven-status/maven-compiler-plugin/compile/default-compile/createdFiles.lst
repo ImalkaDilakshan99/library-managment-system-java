@@ -1,6 +1,8 @@
 com\library\model\Fine.class
+com\library\presentation\librarian\CategoryManagementMenu.class
 com\library\presentation\LibrarianMenu.class
 com\library\model\Reservation.class
+com\library\presentation\librarian\MemberManagementMenu.class
 com\library\exception\BookNotAvailableException.class
 com\library\repository\LoanRepository.class
 com\library\presentation\MainMenu.class
@@ -16,7 +18,10 @@ com\library\presentation\util\ConsoleUI.class
 com\library\repository\mysql\MemberRepositoryImpl.class
 com\library\notification\ConsoleNotificationSender.class
 com\library\model\LoanStatus.class
+com\library\service\ReservationService.class
 com\library\repository\mysql\JdbcRepositorySupport.class
+com\library\presentation\member\MemberProfileMenu.class
+com\library\presentation\member\MemberLoanMenu.class
 com\library\service\AuthorService.class
 com\library\presentation\util\ConsoleInput.class
 com\library\App.class
@@ -24,12 +29,19 @@ com\library\service\MemberService.class
 com\library\model\Member.class
 com\library\model\CopyStatus.class
 com\library\repository\FineRepository.class
+com\library\presentation\member\MemberReservationMenu.class
+com\library\presentation\librarian\FineManagementMenu.class
 com\library\service\BookService.class
 com\library\model\BookCopy.class
+com\library\presentation\librarian\AuthorManagementMenu.class
 com\library\repository\AuthorRepository.class
 com\library\model\Book.class
 com\library\repository\MemberRepository.class
+com\library\presentation\librarian\ReservationManagementMenu.class
 com\library\model\Loan.class
+com\library\presentation\librarian\BookCopyManagementMenu.class
+com\library\presentation\member\MemberBookMenu.class
+com\library\presentation\librarian\LoanManagementMenu.class
 com\library\service\CategoryService.class
 com\library\exception\LoanLimitExceededException.class
 com\library\repository\mysql\LoanRepositoryImpl.class
@@ -48,3 +60,4 @@ com\library\service\LoanService.class
 com\library\repository\mysql\AuthorRepositoryImpl.class
 com\library\repository\mysql\ReservationRepositoryImpl.class
 com\library\repository\mysql\BookRepositoryImpl.class
+com\library\presentation\util\ConsoleUI$SqlOperation.class
